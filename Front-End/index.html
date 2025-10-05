@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Disaster Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Add Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Natural Disaster Risk Assessment</h1>
+            <p class="subtitle">AI-powered analysis using 20 years of environmental data</p>
+        </header>
+    
+        <section class="location-input">
+            <h2>Enter Location</h2>
+            <div class="input-group">
+                <input type="number" id="latitude" placeholder="34.1000" value="34.2000">
+            </div>
+            <div class="input-group">
+                <input type="number" id="longitude" placeholder="-118.12398" value="-118.12398">
+            </div>
+            <div class="input-group">
+                <input type="text" id="address" placeholder="Address (optional, for display only)">
+            </div>
+            <button id="analyze-btn" onclick="analyzeRisk()">Analyze Risk</button>
+            <p class="try-example">Try: Los Angeles (34.05, -118.24) | Miami (25.76, -80.19) | Seattle (47.61, -122.33)</p>
+        </section>
+
+        <section class="risk-results">
+            <!-- Risk cards will appear here -->
+        </section>
+
+        <section class="historical-data">
+            <h2>Historical Data & Predictions (2005-2029)</h2>
+            <div class="chart-container">
+                <canvas id="risk-chart" aria-label="Line chart showing historical and predicted risk index for flood, wildfire, and drought."></canvas>
+                <p class="chart-legend">
+                    Solid lines: Historical Data | Dashed dots: AI predictions (2025-2029)
+                </p>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Construction Impact Analysis -->
+        <section class="construction-impact">
+            <h2>🏗️ Construction Impact Analysis</h2>
+            <div class="impact-summary">
+                <div class="impact-overview">
+                    <h3>Building Construction Risks at This Location</h3>
+                    <p>Analysis of potential challenges and requirements for construction projects</p>
+                </div>
+                <div class="impact-cards" id="impact-cards">
+                    <!-- Impact cards will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <section class="mitigation-recommendations">
+            <h2>Mitigation Recommendations</h2>
+            <div class="tabs">
+                <button class="tab-button active" data-risk="Flood">Flood</button>
+                <button class="tab-button" data-risk="Wildfire">Wildfire</button>
+                <button class="tab-button" data-risk="Drought">Drought</button>
+                <button class="tab-button" data-risk="Construction">Construction</button>
+            </div>
+            <div id="recommendations-content" class="content">
+                <!-- Recommendations will appear here -->
+            </div>
+        </section>
+
+        <footer>
+            <p>Analysis for: 34.2000, -118.12398</p>
+            <p class="data-source">Data: NASA MODIS, NOAA, USGS | Model: Time-series analysis with trend forecasting</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
